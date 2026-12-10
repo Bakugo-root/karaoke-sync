@@ -96,6 +96,6 @@ karaoke-sync/
 
 ## Author
 
-**Yasser** — Engineering student, seeking an apprenticeship starting September 2026 ideally based in Toulouse, in electronics, automation, robotics or software/embedded systems.
+**Yasser** — Engineering student, on an apprenticeship at AIRBUS DEFENSE & SPACE.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Yasser-blue)](https://www.linkedin.com/in/yasser-ben-ali-b0a157302/)

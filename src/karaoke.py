@@ -10,7 +10,7 @@ from websocket import start_ws_server
 # CONFIG — tweak these
 # ========================
 ANTICIPATION_MS = 150  # ms d'anticipation built-in (ne pas toucher sauf si nécessaire)
-OFFSET_MS = 200  # ⬅️ TON OFFSET : positif = paroles en avance, négatif = en retard
+OFFSET_MS = 200  # TON OFFSET : positif = paroles en avance, négatif = en retard
 # exemple : OFFSET_MS = 500  → paroles 0.5s en avance
 #           OFFSET_MS = -300 → paroles 0.3s en retard
 
@@ -144,16 +144,16 @@ async def stop_karaoke():
 async def main():
     global karaoke_task
 
-    print("✅ Karaoke script started")
-    print(f"⚙️  Offset: {OFFSET_MS:+d}ms  |  Anticipation: {ANTICIPATION_MS}ms")
+    print("Karaoke script started")
+    print(f"Offset: {OFFSET_MS:+d}ms  |  Anticipation: {ANTICIPATION_MS}ms")
 
     asyncio.create_task(music.receive())
 
     while not isinstance(music.msg, dict) or not music.msg:
-        print("⏳ Waiting for websocket data...")
+        print("Waiting for websocket data...")
         await asyncio.sleep(0.5)
 
-    print("✅ Websocket connecté")
+    print("Websocket connecté")
 
     try:
         while True:
@@ -161,7 +161,7 @@ async def main():
 
             if new_track:
                 print(
-                    f"\n🎵 {new_track['artist']} - {new_track['title']} ({new_track['album']})"
+                    f"\n {new_track['artist']} - {new_track['title']} ({new_track['album']})"
                 )
 
                 await stop_karaoke()
@@ -173,7 +173,7 @@ async def main():
                 )
 
                 if lyrics:
-                    print("🎤 Paroles trouvées")
+                    print("Paroles trouvées")
                     times, texts = parse_lrc(lyrics)
                     karaoke_task = asyncio.create_task(
                         asyncio.to_thread(
@@ -185,7 +185,7 @@ async def main():
                         )
                     )
                 else:
-                    print("❌ Aucune parole trouvée — lock released, trying next tab")
+                    print("Aucune parole trouvée — lock released, trying next tab")
                     music.active_player = None
 
             await asyncio.sleep(0.3)
@@ -193,7 +193,7 @@ async def main():
         pass
     finally:
         await stop_karaoke()
-        print("✅ Karaoke script stopped")
+        print("Karaoke script stopped")
 
 
 # ========================
@@ -210,5 +210,5 @@ if __name__ == "__main__":
     try:
         asyncio.run(start())
     except KeyboardInterrupt:
-        print("🛑 Arrêt du programme")
+        print("Arrêt du programme")
         sys.exit(0)
